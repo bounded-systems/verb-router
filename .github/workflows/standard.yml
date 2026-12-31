@@ -1,0 +1,18 @@
+name: standard
+# Runs this repo's tests through the shared workflow. The vulnerability scan has
+# its own caller for the whole org, so it is off here.
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  standard:
+    uses: bounded-systems/.github/.github/workflows/repo-standard.yml@c3520a3e158fabfe383ed34fea9be0c39ad6f5ba
+    with:
+      security: false
+      quality: false
+      test: true
+      runtime: bun
+      test-command: "bun install --frozen-lockfile && bun test"
